@@ -14,6 +14,12 @@ Pensata per un mini PC con un monitor 1366×768 (Dell E1609Wc) in modalità kios
 | **QNAP** | Per ogni NAS: temperatura, CPU, RAM, volumi, temperatura e SMART dei dischi |
 | **Top host per banda** | Host LAN con più traffico (download/upload) |
 
+In alto una riga di KPI leggibili da lontano: ora, banda Internet in cifre grandi, guest attivi e
+numero di alert con i primi messaggi (nodi offline, storage e volumi pieni, dischi con SMART non buono,
+gateway giù, sorgenti in errore). Barre a sfumatura continua, grafico WAN in braille con download sopra
+e upload sotto la linea (ultimi 15 minuti, picchi conservati), sparkline CPU per ogni nodo PVE e valori
+animati.
+
 Le tabelle si adattano all'altezza dei pannelli. Quando i volumi QNAP non entrano, la dashboard mostra
 prima quelli in errore e i più pieni e riassume gli altri. Un pannello con il bordo rosso è in errore
 (il motivo è in basso a destra), uno giallo ha dati vecchi.
@@ -62,6 +68,18 @@ Parti da `config.example.toml`. Togli una sezione per nascondere quella sorgente
     ```
   - `[opnsense.names]` dà un nome agli IP senza reverse DNS.
 - **QNAP**: un blocco `[[qnap]]` per NAS. `hide_volumes = ["..."]` nasconde i volumi indicati.
+- **UI** (`[ui]`): `icons = "nerd"` usa le icone Nerd Font, `animate = false` spegne le animazioni.
+
+## Font
+Il grafico WAN usa i caratteri braille: JetBrains Mono non li ha, ma foot li prende in automatico da
+DejaVu Sans Mono (`fonts-dejavu-core`, già presente su Ubuntu). Per le icone Nerd Font:
+```bash
+sudo -u dash mkdir -p /home/dash/.local/share/fonts
+cd /tmp && curl -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+sudo -u dash unzip -o JetBrainsMono.zip -d /home/dash/.local/share/fonts/JetBrainsMonoNF
+sudo -u dash fc-cache -f
+```
+poi in `foot.ini` `font=JetBrainsMono Nerd Font:pixelsize=14` e in `config.toml` `icons = "nerd"`.
 
 ## Credenziali (sola lettura)
 - **PVE**: utente `dashboard@pve` e token `tui`. Con privilege separation attiva (default) il ruolo

@@ -37,3 +37,7 @@ interval = 30
 name = "nas-backup"
 host = "192.168.10.31"
 community = "public"
+
+[ui]
+icons = "plain"                         # "nerd" se in foot.ini usi un Nerd Font
+animate = true                          # valori e barre scorrono verso il nuovo valore
