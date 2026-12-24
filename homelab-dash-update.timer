@@ -1,0 +1,12 @@
+# /etc/systemd/system/homelab-dash-update.timer
+[Unit]
+Description=Controlla ogni ora se ci sono aggiornamenti di homelab-tui-dash
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

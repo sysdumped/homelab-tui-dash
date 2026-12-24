@@ -52,6 +52,23 @@ Aggiungi `consoleblank=0` alla cmdline del kernel. Per spegnere il monitor di no
 Il venv va creato **come utente `dash`** e nel percorso finale: un venv copiato da altrove ha il link
 a `python` rotto e foot esce con codice 230.
 
+## Aggiornamenti automatici
+Un timer controlla ogni ora se su GitHub c'è un commit nuovo sul branch del clone e, se c'è, aggiorna
+e riavvia la dashboard. Se `dashboard.py` non compila, o se dopo il riavvio il servizio non resta in
+piedi, torna al commit precedente e non riprova quel commit finché non ne arriva uno nuovo. Con
+modifiche locali non committate l'aggiornamento viene saltato.
+```bash
+install -m755 /home/dash/homelab-dash/update.sh /usr/local/sbin/homelab-dash-update
+cp /home/dash/homelab-dash/homelab-dash-update.{service,timer} /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now homelab-dash-update.timer
+
+systemctl start homelab-dash-update        # prova subito
+journalctl -u homelab-dash-update -n 20    # cosa ha fatto
+```
+Lo script va copiato fuori dal repo perché gira come root: così un pull non può cambiarlo. Se in un
+aggiornamento cambiano `update.sh`, le unit systemd o `foot.ini`, il log lo segnala e vanno
+reinstallati a mano.
+
 ## Configurazione
 Parti da `config.example.toml`. Togli una sezione per nascondere quella sorgente.
 
